@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Уведомления — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h1 class="h3 mb-3">Уведомления</h1>
+            {% if items %}
+            <ul class="list-group list-group-flush">
+                {% for n in items %}
+                <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div>
+                        <div>{{ n.message }}</div>
+                        <small class="text-secondary">
+                            Запись: <a href="{{ url_for('term_detail', term_id=n.term_id) }}">«{{ n.term }}»</a>
+                            · {{ n.created_at.strftime('%d.%m.%Y %H:%M:%S') }}
+                        </small>
+                    </div>
+                    {% if n.status == 'новое' %}
+                    <span class="badge text-bg-success ms-3">{{ n.status }}</span>
+                    {% else %}
+                    <span class="badge text-bg-secondary ms-3">{{ n.status }}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="text-center py-5">
+                <p class="text-secondary mb-3">Уведомлений пока нет. Добавьте термин — и здесь появится сообщение.</p>
+                <a class="btn btn-primary" href="{{ url_for('add_term') }}">Добавить термин</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
