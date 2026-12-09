@@ -227,8 +227,8 @@ for line in ['docker pull tapkinadel/mispisit-lab1:0.0.2',
     p = para(line, indent=False, size=12)
     p.paragraph_format.left_indent = Cm(1.25)
 para('Изменения этой работы не коммитились сразу в основную ветку: они выполнены в '
-     'ветке lab2 и отправлены в репозиторий. Ссылка на Pull Request в основную ветку: '
-     'PR_LINK')
+     'ветке lab2 и отправлены в репозиторий. Pull Request в основную ветку: '
+     'https://github.com/TapkiNadenb/wordmaster/pull/1')
 
 # ---------- Заключение ----------
 h('Заключение')
