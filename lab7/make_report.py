@@ -6,7 +6,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
 BASE = r'D:\python\wordmaster-lab1\lab7'
-PR_LINK = 'PR_LINK'
+PR_LINK = 'https://github.com/TapkiNadenb/wordmaster/pull/6'
 
 doc = Document()
 style = doc.styles['Normal']
@@ -188,9 +188,9 @@ para('Лицензия — MIT: разрешает почти всё, включ
 h('4. Задачи на развитие')
 para('В трекере репозитория заведены три задачи на развитие (делать их в '
      'работу не входило):')
-for line in ['1. Регистрация пользователей и личные словари — ISSUE_1',
-             '2. Тренировки и интервальные повторения (FR-08…FR-11 третьего курса) — ISSUE_2',
-             '3. Автоматическое резервное копирование по расписанию — ISSUE_3']:
+for line in ['1. Регистрация пользователей и личные словари — https://github.com/TapkiNadenb/wordmaster/issues/11',
+             '2. Тренировки и интервальные повторения (FR-08…FR-11 третьего курса) — https://github.com/TapkiNadenb/wordmaster/issues/12',
+             '3. Автоматическое резервное копирование по расписанию — https://github.com/TapkiNadenb/wordmaster/issues/13']:
     p = para(line, indent=False, size=12)
     p.paragraph_format.first_line_indent = Cm(1.25)
 para('В каждой задаче есть кому и зачем нужно, критерии готовности и оценка '

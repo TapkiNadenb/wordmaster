@@ -39,7 +39,7 @@ WordMaster — персональная учебная система. С дан
 
 Репозиторий: https://github.com/TapkiNadenb/wordmaster
 Ветка: lab7
-Pull Request: PR_LINK
+Pull Request: https://github.com/TapkiNadenb/wordmaster/pull/6
 Образ: tapkinadel/mispisit-lab1:0.0.7
 Адрес: http://localhost:8080
 
