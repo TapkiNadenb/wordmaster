@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ term.term }} — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card p-4 p-md-5">
+            <h1 class="display-6 fw-bold">{{ term.term }}</h1>
+            <hr>
+            <dl class="row fs-5">
+                <dt class="col-sm-3">Перевод</dt>
+                <dd class="col-sm-9">{{ term.translation }}</dd>
+                <dt class="col-sm-3">Отрасль</dt>
+                <dd class="col-sm-9"><span class="badge industry-badge rounded-pill">{{ term.industry }}</span></dd>
+                <dt class="col-sm-3">Пример использования</dt>
+                <dd class="col-sm-9">{{ term.example or '—' }}</dd>
+            </dl>
+            <a class="btn btn-outline-primary" href="{{ url_for('term_list') }}">← Назад к словарю</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
