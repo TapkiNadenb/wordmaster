@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 640px;
+        }
+        h1 { margin: 0 0 15px 0; color: #2c3e50; font-size: 2.5em; }
+        p.description { font-size: 1.1em; color: #555; margin-bottom: 25px; line-height: 1.5; }
+        .version {
+            font-weight: bold;
+            color: #2980b9;
+            background: #e8f4f8;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .status { color: #27ae60; font-style: italic; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ name }}</h1>
+        <p class="description">{{ description }}</p>
+        <div class="version">Версия {{ version }}</div>
+        <p class="status">Разработка продолжается</p>
+    </div>
+</body>
+</html>
