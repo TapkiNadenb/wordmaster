@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ term.term }} — {{ name }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ term.term }}</h1>
+    <p><strong>Перевод:</strong> {{ term.translation }}</p>
+    <p><strong>Отрасль:</strong> <span class="badge">{{ term.industry }}</span></p>
+    <p><a href="{{ url_for('term_list') }}">← Назад к словарю</a></p>
+</div>
+{% endblock %}
