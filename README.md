@@ -15,7 +15,7 @@
 
 Репозиторий: https://github.com/TapkiNadenb/wordmaster
 Ветка: lab4
-Pull Request: PR_LINK
+Pull Request: https://github.com/TapkiNadenb/wordmaster/pull/3
 Образ: tapkinadel/mispisit-lab1:0.0.4
 
 ```bash
