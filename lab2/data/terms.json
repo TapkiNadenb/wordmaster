@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "term": "aircraft",
+        "translation": "летательный аппарат",
+        "industry": "авиастроение"
+    },
+    {
+        "id": 2,
+        "term": "airfoil",
+        "translation": "аэродинамический профиль",
+        "industry": "авиастроение"
+    },
+    {
+        "id": 3,
+        "term": "framework",
+        "translation": "каркас программного обеспечения; фреймворк",
+        "industry": "программирование"
+    },
+    {
+        "id": 4,
+        "term": "strain gauge",
+        "translation": "тензодатчик",
+        "industry": "приборостроение"
+    },
+    {
+        "id": 5,
+        "term": "thrust reverser",
+        "translation": "реверс тяги",
+        "industry": "авиастроение"
+    }
+]
