@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Словарь — {{ name }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Словарь терминов</h1>
+    {% if terms %}
+    <table>
+        <tr><th>№</th><th>Термин</th><th>Перевод</th><th>Отрасль</th></tr>
+        {% for t in terms %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td><a href="{{ url_for('term_detail', term_id=t.id) }}">{{ t.term }}</a></td>
+            <td>{{ t.translation }}</td>
+            <td><span class="badge">{{ t.industry }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Словарь пуст. Добавьте первый термин.</p>
+    {% endif %}
+    <p><a class="btn" href="{{ url_for('add_term') }}">Добавить термин</a></p>
+</div>
+{% endblock %}
