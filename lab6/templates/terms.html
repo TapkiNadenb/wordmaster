@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Словарь — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h3 mb-0">Словарь терминов</h1>
+                <a class="btn btn-primary" href="{{ url_for('add_term') }}">Добавить термин</a>
+            </div>
+            {% if terms %}
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr><th style="width:4rem">№</th><th>Термин</th><th>Перевод</th><th>Пример использования</th><th style="width:12rem">Отрасль</th></tr>
+                </thead>
+                <tbody>
+                    {% for t in terms %}
+                    <tr>
+                        <td>{{ t.id }}</td>
+                        <td><a href="{{ url_for('term_detail', term_id=t.id) }}" class="fw-semibold">{{ t.term }}</a></td>
+                        <td>{{ t.translation }}</td>
+                        <td class="text-secondary">{{ t.example or '—' }}</td>
+                        <td><span class="badge industry-badge rounded-pill">{{ t.industry }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center py-5">
+                <div class="mb-2 text-secondary fs-2">—</div>
+                <p class="text-secondary mb-3">Словарь пуст. Добавьте первый термин.</p>
+                <a class="btn btn-primary" href="{{ url_for('add_term') }}">Добавить термин</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

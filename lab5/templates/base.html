@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ name }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <style>
+        body { background-color: #f2f5f9; }
+        .navbar-wordmaster { background: linear-gradient(90deg, #1d3b6e 0%, #2c5aa0 100%); }
+        .navbar-wordmaster .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+        .navbar-wordmaster .nav-link { color: #dbe6f5; }
+        .navbar-wordmaster .nav-link:hover, .navbar-wordmaster .nav-link.active { color: #fff; }
+        .card { border: none; box-shadow: 0 4px 18px rgba(29, 59, 110, .08); }
+        .hero-icon { font-size: 2.2rem; }
+        .industry-badge { background-color: #e3ecf9; color: #1d3b6e; font-weight: 600; }
+        .status-line { color: #1e8e5a; font-style: italic; }
+        footer { color: #8a97a8; font-size: .85rem; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-wordmaster">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">{{ name }}</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('term_list') }}">Словарь</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('add_term') }}">Добавить термин</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('notifications') }}">Уведомления</a></li>
+            </ul>
+            <span class="navbar-text">Версия {{ version }}</span>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center py-3">
+    WordMaster — изучение технического английского · УлГТУ · 2026
+</footer>
+
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

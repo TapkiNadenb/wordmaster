@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Добавить термин — {{ name }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Добавить термин</h1>
+    <form method="post" action="{{ url_for('add_term') }}">
+        <label for="term">Термин (англ.) *</label>
+        <input type="text" id="term" name="term" required>
+
+        <label for="translation">Перевод *</label>
+        <input type="text" id="translation" name="translation" required>
+
+        <label for="industry_id">Отрасль</label>
+        <select id="industry_id" name="industry_id">
+            {% for i in industries %}
+            <option value="{{ i.id }}">{{ i.name }}</option>
+            {% endfor %}
+        </select>
+
+        <p style="margin-top:20px;"><button class="btn" type="submit">Сохранить</button></p>
+    </form>
+</div>
+{% endblock %}

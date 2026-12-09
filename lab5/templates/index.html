@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 p-md-5 text-center">
+            <div class="mb-2"><span class="badge text-bg-primary fs-2 px-3 py-2">WM</span></div>
+            <h1 class="display-6 fw-bold text-primary-emphasis">{{ name }}</h1>
+            <p class="lead text-secondary">
+                Система для изучения технического английского языка по отраслям:
+                авиастроение, программирование, приборостроение. Помогает специалистам
+                и студентам запоминать профессиональную терминологию с помощью
+                интервальных повторений и тренировок.
+            </p>
+            <p>В вашем словаре <span class="badge text-bg-primary fs-6">{{ terms_count }}</span>
+               термин(а/ов).</p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center my-3">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('term_list') }}">Посмотреть словарь</a>
+                <a class="btn btn-outline-primary btn-lg" href="{{ url_for('add_term') }}">Добавить термин</a>
+            </div>
+            <p class="status-line mb-0">Разработка продолжается</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
