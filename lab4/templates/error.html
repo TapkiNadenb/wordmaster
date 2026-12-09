@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Операция отклонена — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card p-4 p-md-5 border border-danger-subtle">
+            <div class="d-flex align-items-center mb-3">
+                <span class="me-3 d-inline-flex justify-content-center align-items-center rounded-circle text-bg-danger" style="width:2.6rem;height:2.6rem;font-size:1.4rem;font-weight:700">!</span>
+                <h1 class="h3 text-danger mb-0">Операция отклонена</h1>
+            </div>
+            <p class="fs-5">Вы попытались {{ attempted }}.</p>
+            <div class="alert alert-danger">
+                <strong>Причина отказа:</strong> {{ reason }}
+            </div>
+            <div>
+                <a class="btn btn-outline-primary" href="{{ url_for('term_list') }}">← Назад к словарю</a>
+                <a class="btn btn-primary" href="{{ url_for('add_term') }}">Добавить другой термин</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
