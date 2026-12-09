@@ -28,7 +28,7 @@ WordMaster — персональная система: с данными раб
 
 Репозиторий: https://github.com/TapkiNadenb/wordmaster
 Ветка: lab6
-Pull Request: PR_LINK
+Pull Request: https://github.com/TapkiNadenb/wordmaster/pull/5
 Образ: tapkinadel/mispisit-lab1:0.0.6
 
 ```bash

@@ -6,7 +6,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
 BASE = r'D:\python\wordmaster-lab1\lab6'
-PR_LINK = 'PR_LINK'
+PR_LINK = 'https://github.com/TapkiNadenb/wordmaster/pull/5'
 
 doc = Document()
 style = doc.styles['Normal']
