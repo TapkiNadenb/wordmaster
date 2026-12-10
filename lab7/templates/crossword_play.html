@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Сканворд: {{ title }} — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h3 mb-0">Сканворд: {{ title }}</h1>
+                {% if score is not none %}
+                <span class="badge fs-6 {% if score == words|length %}text-bg-success{% else %}text-bg-warning{% endif %}">
+                    Верно {{ score }} из {{ words|length }}
+                </span>
+                {% endif %}
+            </div>
+            <form method="post" action="{{ url_for('crossword_play', key=key) }}">
+                {% for word, clue in words %}
+                {% set ok = results[loop.index0] if results else none %}
+                {% set outer = loop %}
+                <div class="d-flex align-items-center mb-2">
+                    <div class="me-3 text-secondary" style="min-width: 20rem">
+                        <strong>{{ loop.index }}.</strong> {{ clue }}
+                        <span class="text-secondary">({{ word|length }} букв)</span>
+                    </div>
+                    <div class="d-flex">
+                        {% for letter in word %}
+                        <input class="form-control crossword-cell{% if ok is not none %}{% if ok %} cell-ok{% else %} cell-bad{% endif %}{% endif %}"
+                               style="width: 2.4rem; text-transform: uppercase; text-align: center; font-weight: 700"
+                               type="text" maxlength="1"
+                               name="w{{ outer.index0 }}_{{ loop.index0 }}"
+                               value="{% if ok %}{{ letter }}{% endif %}" autocomplete="off">
+                        {% endfor %}
+                        {% if ok %}
+                        <span class="ms-2 align-self-center fs-5">{% if ok %}✓{% else %}✗{% endif %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                <p class="mt-3">
+                    <button class="btn btn-primary" type="submit">Проверить</button>
+                    <a class="btn btn-outline-secondary" href="{{ url_for('crossword_play', key=key) }}">Очистить</a>
+                    <a class="btn btn-link" href="{{ url_for('crossword_list') }}">← К списку сканвордов</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+<style>
+    .crossword-cell { margin-right: 3px; }
+    .cell-ok { background-color: #d1e7dd; border-color: #198754; }
+    .cell-bad { background-color: #f8d7da; border-color: #dc3545; }
+</style>
+{% endblock %}

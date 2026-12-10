@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Сканворды — {{ name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h1 class="h3 mb-2">Сканворды</h1>
+            <p class="text-secondary">Тренировка по техническим терминам: в каждом сканворде
+               8 слов по горизонтали. Читайте подсказку и вписывайте английский термин
+               по буквам в клетки, затем нажимайте «Проверить».</p>
+            <div class="row g-3">
+                {% for key, p in crosswords.items() %}
+                <div class="col-md-4">
+                    <div class="border rounded p-3 text-center h-100">
+                        <div class="fw-bold mb-1">{{ p.title }}</div>
+                        <div class="text-secondary mb-3">{{ p.words|length }} слов</div>
+                        <a class="btn btn-outline-primary" href="{{ url_for('crossword_play', key=key) }}">Открыть</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

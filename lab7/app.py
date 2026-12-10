@@ -16,6 +16,50 @@ DATABASE_URL = os.environ.get('DATABASE_URL', 'postgres://app:app@localhost:5432
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# Сканворды: три отрасли, в каждой по 8 слов. Ответы — английские
+# технические термины, подсказки — определения на русском.
+CROSSWORDS = {
+    'avia': {
+        'title': 'Авиастроение',
+        'words': [
+            ('WING', 'Конструкция, создающая подъёмную силу'),
+            ('FLAP', 'Закрылок: увеличивает подъёмную силу на взлёте'),
+            ('RADAR', 'Система обнаружения воздушных объектов'),
+            ('PILOT', 'Человек, управляющий воздушным судном'),
+            ('RUDDER', 'Руль направления самолёта'),
+            ('COCKPIT', 'Кабина экипажа'),
+            ('TURBINE', 'Двигатель с вращающейся лопастной машиной'),
+            ('FUSELAGE', 'Корпус летательного аппарата'),
+        ],
+    },
+    'prog': {
+        'title': 'Программирование',
+        'words': [
+            ('CODE', 'Исходный текст программы'),
+            ('BUG', 'Ошибка в программе'),
+            ('LOOP', 'Повторение блока команд'),
+            ('ARRAY', 'Упорядоченная совокупность элементов одного типа'),
+            ('STRING', 'Последовательность символов'),
+            ('CURSOR', 'Указатель текущей позиции на экране'),
+            ('KERNEL', 'Ядро операционной системы'),
+            ('SERVER', 'Машина, обслуживающая запросы по сети'),
+        ],
+    },
+    'prib': {
+        'title': 'Приборостроение',
+        'words': [
+            ('DIAL', 'Циферблат прибора'),
+            ('SCALE', 'Градуированная шкала измерений'),
+            ('PROBE', 'Щуп для измерений без разрыва цепи'),
+            ('VALVE', 'Устройство, регулирующее поток среды'),
+            ('GAUGE', 'Измерительный прибор'),
+            ('LEVER', 'Рычаг управления'),
+            ('METER', 'Прибор для измерения расхода или расстояния'),
+            ('SENSOR', 'Датчик: преобразует величину в сигнал'),
+        ],
+    },
+}
+
 
 def wait_for_db(attempts=30, delay=2):
     """Повторяет подключение, пока база не начнёт принимать запросы."""
@@ -168,6 +212,49 @@ def notifications():
                            name=PROJECT_NAME,
                            version=PROJECT_VERSION,
                            items=items)
+
+
+@app.route('/crossword')
+def crossword_list():
+    return render_template('crossword_list.html',
+                           name=PROJECT_NAME,
+                           version=PROJECT_VERSION,
+                           crosswords=CROSSWORDS)
+
+
+@app.route('/crossword/<key>', methods=['GET', 'POST'])
+def crossword_play(key):
+    puzzle = CROSSWORDS.get(key)
+    if puzzle is None:
+        return render_template('error.html',
+                               name=PROJECT_NAME,
+                               version=PROJECT_VERSION,
+                               attempted=f"открыть сканворд «{key}»",
+                               reason="такого сканворда нет. Выберите один из трёх: авиастроение, "
+                                      "программирование, приборостроение."), 404
+
+    results = None
+    score = None
+    if request.method == 'POST':
+        results = []
+        score = 0
+        for idx, (word, _clue) in enumerate(puzzle['words']):
+            answer = ''.join(
+                request.form.get(f'w{idx}_{pos}', '').strip().upper()
+                for pos in range(len(word)))
+            ok = answer == word
+            results.append(ok)
+            if ok:
+                score += 1
+
+    return render_template('crossword_play.html',
+                           name=PROJECT_NAME,
+                           version=PROJECT_VERSION,
+                           key=key,
+                           title=puzzle['title'],
+                           words=puzzle['words'],
+                           results=results,
+                           score=score)
 
 
 if __name__ == '__main__':
